@@ -42,8 +42,6 @@ jobs:
               | jq -Rn '[{"only": inputs, "os": "ubuntu-latest"}]'
             cibuildwheel --print-build-identifiers --platform linux --archs riscv64 \
               | jq -Rn '[{"only": inputs, "os": "ubuntu-24.04-riscv"}]'
-            cibuildwheel --print-build-identifiers --platform macos --archs x86_64,ARM64 \
-              | jq -Rn '[{"only": inputs, "os": "macos-latest"}]'
             cibuildwheel --print-build-identifiers --platform windows --archs AMD64 \
               | jq -Rn '[{"only": inputs, "os": "windows-latest"}]'
             cibuildwheel --print-build-identifiers --platform windows --archs ARM64 \
@@ -59,8 +57,6 @@ jobs:
               | jq -Rn '[{"only": inputs, "os": "ubuntu-latest"}]'
             CIBW_BUILD="cp311-*" cibuildwheel --print-build-identifiers --platform linux --archs riscv64 \
               | jq -Rn '[{"only": inputs, "os": "ubuntu-24.04-riscv"}]'
-            CIBW_BUILD="cp313-*" cibuildwheel --print-build-identifiers --platform macos --archs x86_64 \
-              | jq -Rn '[{"only": inputs, "os": "macos-latest"}]'
             CIBW_BUILD="cp315-*" cibuildwheel --print-build-identifiers --platform windows --archs AMD64 \
               | jq -Rn '[{"only": inputs, "os": "windows-latest"}]'
           } | jq -cs 'add' > /tmp/matrix
